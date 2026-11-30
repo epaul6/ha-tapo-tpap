@@ -2,7 +2,7 @@
 
 Some TP-Link Tapo plugs stop working with Home Assistant's TP-Link integration after a firmware update. The newer firmware logs clients in with a method TP-Link calls TPAP, and the built-in integration (it uses python-kasa) can't speak it yet. Turning on Third-Party Compatibility in the Tapo app is supposed to switch the plug back to the old login. For some people it does. For my P115 it never did, no matter how many times I toggled it or unplugged the plug.
 
-This integration talks to the plug on your local network with Mihai Dinculescu's [tapo](https://github.com/mihai-dinculescu/tapo) library, which supports TPAP. Nothing goes through TP-Link's cloud.
+This integration talks to the plug on your local network with Mihai Dinculescu's [tapo](https://github.com/mihai-dinculescu/tapo) library, which supports TPAP. Nothing goes through TP-Link's cloud. I tested that by blocking the plug from the internet in my router and rebooting it: Home Assistant still logged in and turned it off and on. You do need the internet once to pair the plug in the Tapo app, and again whenever you change your TP-Link password, since the plug gets the new one from TP-Link.
 
 ## Do you have this problem?
 

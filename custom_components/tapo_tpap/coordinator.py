@@ -81,4 +81,9 @@ class TapoPlugCoordinator(DataUpdateCoordinator[TapoPlugData]):
 
     async def async_set_on(self, on: bool) -> None:
         await self._async_call(lambda h: h.on() if on else h.off())
+        # The plug accepted the command, so show it now. A refresh request is debounced and left the switch showing
+        # the old state for up to 10 s; the next poll still reads the real state back.
+        if self.data:
+            self.data.is_on = on
+            self.async_update_listeners()
         await self.async_request_refresh()
