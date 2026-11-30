@@ -1,0 +1,46 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a Tapo plug",
+        "description": "Use the plug's IP address and the TP-Link account it's paired with in the Tapo app.",
+        "data": {
+          "host": "IP address",
+          "username": "TP-Link account email",
+          "password": "TP-Link account password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Log in again",
+        "description": "{name} stopped accepting the saved login. This usually means the TP-Link account password changed.",
+        "data": {
+          "username": "TP-Link account email",
+          "password": "TP-Link account password"
+        }
+      },
+      "reconfigure": {
+        "title": "Change the plug's address",
+        "data": {
+          "host": "IP address"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The plug didn't accept that email and password. They're case sensitive, and passwords with symbols like $ ? % are known to fail.",
+      "cannot_connect": "Couldn't reach a Tapo plug at that address."
+    },
+    "abort": {
+      "already_configured": "This plug is already set up.",
+      "reauth_successful": "Logged in again.",
+      "reconfigure_successful": "Address updated.",
+      "wrong_device": "That address belongs to a different plug."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today_energy": {
+        "name": "Today's energy"
+      }
+    }
+  }
+}
